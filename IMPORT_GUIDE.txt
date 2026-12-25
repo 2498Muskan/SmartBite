@@ -1,0 +1,18 @@
+SMARTBITE — EXPANDED 137 FOOD CATALOGUE IMPORT
+
+This package includes 137 matching food images in assets/images/food and an idempotent SQL import file named seed_all_137_food_recipes.sql. It adds missing recipes and updates matching image_url values while preserving existing recipe details for matching names.
+
+STEPS
+1. Back up your existing SmartBite_Backend folder and database.
+2. Extract this ZIP over your existing SmartBite_Backend folder, allowing the assets/images/food files and new seed files to be copied.
+3. Start Apache and MySQL in XAMPP.
+4. Open phpMyAdmin and select your existing smartbite database.
+5. Import ONLY seed_all_137_food_recipes.sql. Do NOT import database.sql into an existing database; it drops and recreates tables.
+6. Verify with: SELECT COUNT(*) AS total_recipes, SUM(image_url <> '') AS recipes_with_images FROM recipes;
+7. Open recommendations.php or search-recipe.php and check the new dishes.
+
+NOTES
+- The SQL is safe to run more than once: it avoids duplicate recipe names (case-insensitive).
+- Existing recipe details are preserved for matching names; matching image_url values are refreshed by the original 87-food seed.
+- The 50 additional dishes receive starter ingredients and generic preparation steps based on the dish name. Calories, prices, cooking times and some cuisine/diet classifications are estimates and should be reviewed before treating them as exact.
+- The complete image catalogue contains 137 files.
