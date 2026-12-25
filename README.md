@@ -1,65 +1,141 @@
-# SmartBite — PHP + MySQL + Python recommendations
+# 🍽️ SmartBite AI – Intelligent Food Recommendation System
 
-This is the SmartBite project package built around the supplied HTML/CSS/JavaScript frontend. It includes Core PHP pages and JSON API, MySQL schema with sample recipes, and an optional Python TF-IDF/cosine-similarity recommendation engine.
+SmartBite AI is a web-based food recommendation system designed to help users discover recipes based on their food preferences, available ingredients, dietary requirements and budget.
 
-## Requirements
-- XAMPP with Apache, MySQL, PHP PDO MySQL, and `mbstring` enabled
-- Python 3.10+ for the full ML recommender (the site has a PHP fallback)
-- Internet access only for Google Fonts / Font Awesome / remote recipe imagery referenced by the existing UI
+The project combines a responsive web interface, a Core PHP backend, a MySQL database and a Python-based machine learning recommendation engine. It uses TF-IDF Vectorization and Cosine Similarity to identify relevant recipes without relying on paid AI APIs or external food APIs.
 
-## Install on Windows / XAMPP
-1. Extract the ZIP.
-2. Copy the `SmartBite_Backend` folder into `C:\xampp\htdocs\`.
-3. Start Apache and MySQL from XAMPP Control Panel.
-4. Open `http://localhost/phpmyadmin/`, click **Import**, select `SmartBite_Backend/database.sql`, and run the import. The SQL creates the `smartbite` database and inserts 12 sample recipes. Each seed row supplies all 11 specified columns.
-5. If your MySQL root account has a password, edit `includes/config.php` and update `DB_PASS`.
-6. Visit `http://localhost/SmartBite_Backend/setup.php` once to create the demo admin. Then delete `setup.php` from the project folder.
-7. Open `http://localhost/SmartBite_Backend/index.php`.
+## ✨ Features
 
-## Demo administrator (local development only)
-- Email: `admin@smartbite.local`
-- Password: `Admin@123`
+### User Module
+- Browse recipes and view food details.
+- Explore food categories and dietary options.
+- Get personalized food recommendations.
+- Search for recipes using available ingredients.
+- View recipe images and cooking information.
+- Access a responsive interface on desktop and mobile.
 
-Change the demo password before any shared deployment. This package does not provide a public hosting-ready password reset flow. Do not expose demo credentials or leave setup.php available on a public server.
+### Admin Module
+- Admin login and dashboard.
+- Manage recipe information.
+- Add, update and delete food records.
+- View food and recipe statistics using Chart.js.
 
-## Enable Python TF-IDF + cosine similarity
-Open Command Prompt and run:
+### AI Recommendation Module
+- Text preprocessing using Python.
+- TF-IDF feature extraction.
+- Cosine Similarity for recipe matching.
+- Recommendations based on ingredients and food preferences.
+- Local processing without paid AI APIs.
 
-```bat
-cd /d C:\xampp\htdocs\SmartBite_Backend
-py --version
-py -m pip install -r python\requirements.txt
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Web page structure |
+| CSS3 | Styling and responsive layouts |
+| JavaScript | Frontend interactions |
+| Core PHP | Backend and database operations |
+| MySQL | Data storage |
+| Python | Recommendation engine |
+| Pandas | Dataset processing |
+| Scikit-learn | TF-IDF and similarity calculations |
+| Chart.js | Dashboard charts |
+| XAMPP | Local Apache and MySQL environment |
+| phpMyAdmin | Database management |
+
+## 🎨 User Interface
+
+SmartBite uses a mint green and soft lavender color palette with clean typography, responsive layouts and a food-focused design.
+
+## 🏗️ System Architecture
+
+```text
+User / Admin
+     |
+     v
+HTML, CSS and JavaScript
+     |
+     v
+Core PHP Backend
+     |
+     +----------> MySQL Database
+     |
+     +----------> Python Recommendation Engine
+                         |
+                         v
+                 TF-IDF + Cosine Similarity
+                         |
+                         v
+                 Recommended Recipes
 ```
 
-The recommendation API uses the Windows `py` launcher by default. If your Python installation is elsewhere or Apache cannot locate it, set a Windows environment variable named `SMARTBITE_PYTHON` to the full path of `python.exe`, then restart Apache. Example path format:
+## 🧠 How the Recommendation System Works
 
-`C:\Users\YOUR_USER\AppData\Local\Programs\Python\Python314\python.exe`
+1. The user provides food preferences or available ingredients.
+2. Recipe information is prepared for text processing.
+3. TF-IDF converts recipe text into numerical vectors.
+4. Cosine Similarity measures how closely the recipes match the input.
+5. Recipes are ranked by relevance.
+6. The application displays the recommended recipes.
 
-The API response for `action=recommend` includes an `engine` field. It reports `Python TF-IDF + cosine similarity` when the Python module runs, or `PHP fallback` when it cannot. Install dependencies into the same Python interpreter selected by `SMARTBITE_PYTHON`.
+### Example
 
-## Main pages
-- `index.php` — public landing page
-- `register.php`, `login.php` — account flows
-- `dashboard.php`, `preferences.php`, `recommendations.php`
-- `search-recipe.php`, `ingredients.php`, `recipe-details.php`
-- `favorites.php`, `history.php`, `reviews-ratings.php`, `profile.php`
-- `admin-login.php`, `admin-dashboard.php`, `admin-recipes.php`, `add-recipe.php`, `edit-recipe.php`, `admin-analytics.php`
+**Available ingredients:** Rice, onion and tomato.
 
-## Database tables
-`users`, `recipes`, `user_preferences`, `favorites`, `recommendation_history`, and `reviews`.
+**Possible recommendation:** Tomato Rice.
 
-## Troubleshooting
-- **404:** The URL folder name must match the folder under `htdocs`.
-- **Database error:** Import `database.sql` and confirm credentials in `includes/config.php`.
-- **Blank page / HTTP 500:** Review `C:\xampp\apache\logs\error.log`; confirm PDO MySQL and mbstring are enabled.
-- **Python requirements file not found:** First `cd /d C:\xampp\htdocs\SmartBite_Backend`, then run `py -m pip install -r python\requirements.txt`.
-- **Python unavailable:** The PHP fallback remains available; check the `engine` field from the recommendation API.
-- **Homepage blank content:** `.reveal` content is visible by default, so failed scroll-animation JavaScript will not hide the hero/sections.
-- **Admin login:** Run setup.php once after importing the database, then delete setup.php.
+The system compares the input with recipe information to identify suitable matches.
 
-## Security checks and deployment notes
-- Passwords use PHP `password_hash()` / `password_verify()`.
-- Database writes use prepared statements in the API.
-- Session cookies use HttpOnly, SameSite=Lax, strict session mode, and Secure when HTTPS is active.
-- Directory listing is disabled; direct web access to the SQL file, includes, and Python source folder is denied by Apache `.htaccess`.
-- This is a local development project, not a production-audited application. Before public deployment, add CSRF protection for all state-changing actions, login throttling, email verification/password reset, admin password management, strict input/content-security policies, HTTPS, and a production database user with least privilege.
+## 📂 Project Structure
+
+The main components of the project are:
+
+```text
+SmartBite_Backend/
+├── Frontend pages (HTML, CSS, JavaScript)
+├── Backend scripts (PHP)
+├── Python recommendation module
+├── Recipe dataset
+├── MySQL database scripts
+├── Assets and images
+└── README.md
+```
+
+## ⚙️ Prerequisites
+
+- XAMPP with Apache and MySQL
+- PHP (included with XAMPP)
+- Python 3
+- pip
+- A modern web browser
+- Git (optional)
+
+## 🗄️ Database Management
+
+MySQL is used to store and manage application data, including recipe details and administrator information. phpMyAdmin can be used to inspect and update the database during local development.
+
+## 🔒 Configuration Notes
+
+- Do not commit real database passwords or API secrets to GitHub.
+- Use a dedicated database account and strong password for deployment.
+- Keep administrator credentials private.
+- Verify that the PHP and Python components are configured to communicate correctly.
+
+## 📸 Screenshots
+
+Add screenshots of the following pages to the repository:
+
+- Home page
+- Recipe browsing page
+- Food recommendation results
+- Admin login
+- Admin dashboard
+
+## 🔮 Future Enhancements
+
+- More advanced personalized recommendations
+- Nutritional analysis
+- Multilingual support
+- Meal planning
+- Improved ingredient matching
+- Cloud deployment
