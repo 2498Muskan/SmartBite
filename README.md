@@ -121,16 +121,6 @@ MySQL is used to store and manage application data, including recipe details and
 - Keep administrator credentials private.
 - Verify that the PHP and Python components are configured to communicate correctly.
 
-## 📸 Screenshots
-
-Add screenshots of the following pages to the repository:
-
-- Home page
-- Recipe browsing page
-- Food recommendation results
-- Admin login
-- Admin dashboard
-
 ## 🔮 Future Enhancements
 
 - More advanced personalized recommendations
